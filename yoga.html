@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yoga Postures</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Yoga Info (add more easily)
+    const yogaInfo = {
+      "Tadasana": {
+        desc: "Tadasana (Mountain Pose) improves posture, strengthens thighs, knees, and ankles, and helps with balance.",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFMUS8VIYY5nRn8mWYf4RJtmkUNNUqL8rLYw&s"
+      },
+      "Vrikshasana": {
+        desc: "Vrikshasana (Tree Pose) enhances balance and stability, strengthens the legs, and improves concentration.",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvYLAJRd_Mb9YhLEZsOvzAZgKCF5xbiGNR6A&s"
+      },
+      "Bhujangasana": {
+        desc: "Bhujangasana (Cobra Pose) strengthens the spine, opens the chest, and improves flexibility.",
+        img: "..."
+      },
+      "Adho Mukha Svanasana": {
+        desc: "Downward Dog stretches the hamstrings, calves, and spine while energizing the body.",
+        img: "..."
+      },
+      "Padmasana": {
+        desc: "Padmasana (Lotus Pose) promotes relaxation, meditation, and improves joint flexibility.",
+        img: "...g"
+      },
+      "Trikonasana": {
+        desc: "Trikonasana (Triangle Pose) stretches the legs, hips, and spine, and helps improve digestion.",
+        img: "..."
+      },
+      "Setu Bandhasana": {
+        desc: "Setu Bandhasana (Bridge Pose) strengthens the back, glutes, and reduces stress and anxiety.",
+        img: "..."
+      },
+      "Shavasana": {
+        desc: "Shavasana (Corpse Pose) relaxes the whole body, relieves stress, and rejuvenates the mind.",
+        img: "..."
+      }
+    };
+
+    function showInfo(pose) {
+      document.getElementById("pose-title").innerText = pose;
+      document.getElementById("pose-info").innerText = yogaInfo[pose].desc;
+      document.getElementById("pose-img").src = yogaInfo[pose].img;
+      document.getElementById("info-box").classList.remove("hidden");
+    }
+  </script>
+</head>
+<body class="bg-gradient-to-r from-green-100 via-blue-100 to-purple-100 min-h-screen font-sans">
+
+  <!-- Back to Login -->
+  <div class="flex justify-start p-4">
+    <a href="options.html" 
+       class="bg-pink-500 text-white px-4 py-2 rounded-full shadow hover:bg-pink-600 transition">
+      ⬅ Back
+    </a>
+  </div>
+
+  <!-- Yoga Page Content -->
+  <div class="flex justify-center items-start p-6">
+    <div class="bg-white p-8 rounded-3xl shadow-2xl w-full max-w-6xl">
+      <h1 class="text-4xl font-bold text-gray-800 mb-8 text-center">🧘 Discover Yoga Postures</h1>
+      
+      <!-- Yoga Names (Buttons) -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+        <button onclick="showInfo('Tadasana')" class="bg-green-400 text-white py-3 px-4 rounded-xl shadow hover:bg-green-500 transition">Tadasana</button>
+        <button onclick="showInfo('Vrikshasana')" class="bg-green-400 text-white py-3 px-4 rounded-xl shadow hover:bg-green-500 transition">Vrikshasana</button>
+        <button onclick="showInfo('Bhujangasana')" class="bg-green-400 text-white py-3 px-4 rounded-xl shadow hover:bg-green-500 transition">Bhujangasana</button>
+        <button onclick="showInfo('Adho Mukha Svanasana')" class="bg-green-400 text-white py-3 px-4 rounded-xl shadow hover:bg-green-500 transition">Adho Mukha Svanasana</button>
+        <button onclick="showInfo('Padmasana')" class="bg-green-400 text-white py-3 px-4 rounded-xl shadow hover:bg-green-500 transition">Padmasana</button>
+        <button onclick="showInfo('Trikonasana')" class="bg-green-400 text-white py-3 px-4 rounded-xl shadow hover:bg-green-500 transition">Trikonasana</button>
+        <button onclick="showInfo('Setu Bandhasana')" class="bg-green-400 text-white py-3 px-4 rounded-xl shadow hover:bg-green-500 transition">Setu Bandhasana</button>
+        <button onclick="showInfo('Shavasana')" class="bg-green-400 text-white py-3 px-4 rounded-xl shadow hover:bg-green-500 transition">Shavasana</button>
+      </div>
+
+      <!-- Info Box -->
+      <div id="info-box" class="hidden bg-gray-50 p-6 rounded-2xl shadow-lg border">
+        <h2 id="pose-title" class="text-2xl font-bold text-gray-800 mb-4">Select a Yoga Pose</h2>
+        <img id="pose-img" src="" alt="Yoga Pose" class="w-full max-w-md mx-auto rounded-xl shadow mb-4">
+        <p id="pose-info" class="text-gray-600 text-lg text-center"></p>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

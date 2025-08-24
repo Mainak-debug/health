@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medicare</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-r from-blue-100 via-purple-100 to-pink-100 min-h-screen flex items-center justify-center">
+  <div class="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-sm text-center">
+    <h1 class="text-3xl font-bold text-gray-800 mb-2">💊 Medicine Reminder</h1>
+    <p class="text-gray-600 mb-6">Login to access your reminders</p>
+
+    <!-- Login Form -->
+    <form onsubmit="login(event)" class="space-y-4">
+      <input type="email" id="email" placeholder="Email Address" class="w-full px-4 py-2 border rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-400" required />
+      <input type="password" id="password" placeholder="Password" class="w-full px-4 py-2 border rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-400" required />
+      <button type="submit" class="w-full bg-purple-500 text-white font-semibold py-2 rounded-xl shadow hover:bg-purple-600 transition">Login</button>
+    </form>
+
+    <!-- Links -->
+    <div class="mt-4 text-sm text-gray-600">
+      <p>Don't have an account? <a href="index2.html" class="text-purple-600 font-semibold hover:underline">Sign Up</a></p>
+    </div>
+  </div>
+
+  <script>
+    function login(event) {
+      event.preventDefault(); 
+      window.location.href = "options.html";
+    }
+  </script>
+</body>
+</html>

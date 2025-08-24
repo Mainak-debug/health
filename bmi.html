@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMI Calculator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-r from-blue-100 via-purple-100 to-pink-100 min-h-screen flex items-center justify-center">
+
+  <div class="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-sm text-center relative">
+
+    <!-- Back Button -->
+    <a href="options.html" 
+       class="absolute top-4 left-4 text-purple-500 hover:text-purple-700 font-bold text-xl">
+       ←
+    </a>
+
+    <h1 class="text-3xl font-bold text-gray-800 mb-2">⚖️ BMI Calculator</h1>
+    <p class="text-gray-600 mb-6">Check your Body Mass Index</p>
+
+    <!-- Form -->
+    <form onsubmit="calculateBMI(event)" class="space-y-4">
+      <input type="number" id="height" placeholder="Height (cm)" 
+             class="w-full px-4 py-2 border rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-400" required />
+      
+      <input type="number" id="weight" placeholder="Weight (kg)" 
+             class="w-full px-4 py-2 border rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-400" required />
+      
+      <button type="submit" 
+              class="w-full bg-purple-500 text-white font-semibold py-2 rounded-xl shadow hover:bg-purple-600 transition">
+        Calculate BMI
+      </button>
+    </form>
+
+    <!-- Result Section -->
+    <div id="result" class="mt-6 text-lg font-semibold text-gray-700"></div>
+  </div>
+
+  <script>
+    function calculateBMI(event) {
+      event.preventDefault();
+      const height = parseFloat(document.getElementById('height').value);
+      const weight = parseFloat(document.getElementById('weight').value);
+      const resultDiv = document.getElementById('result');
+
+      if (!height || !weight) {
+        resultDiv.innerHTML = "⚠️ Please enter valid height and weight.";
+        resultDiv.className = "mt-6 text-lg font-semibold text-red-600";
+        return;
+      }
+      
+      const bmi = weight / ((height / 100) ** 2);
+      let message = "";
+      let color = "text-gray-700";
+
+      if (bmi < 18.5) {
+        message = `Your BMI is ${bmi.toFixed(2)} — Underweight ❗`;
+        color = "text-blue-600";
+      } else if (bmi >= 18.5 && bmi <= 24.9) {
+        message = `Your BMI is ${bmi.toFixed(2)} — Healthy Weight ✅`;
+        color = "text-green-600";
+      } else if (bmi >= 25 && bmi <= 29.9) {
+        message = `Your BMI is ${bmi.toFixed(2)} — Overweight ⚠️`;
+        color = "text-yellow-600";
+      } else {
+        message = `Your BMI is ${bmi.toFixed(2)} — Obese 🚨`;
+        color = "text-red-600";
+      }
+
+      resultDiv.innerHTML = message;
+      resultDiv.className = `mt-6 text-lg font-semibold ${color}`;
+    }
+  </script>
+
+</body>
+</html>
